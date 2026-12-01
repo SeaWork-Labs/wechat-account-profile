@@ -1,0 +1,47 @@
+{
+  "method": "POST",
+  "parameters": [
+    {
+      "name": "username",
+      "type": "string",
+      "required": true,
+      "descriptionZh": "公众号 username。三种形态都支持：`gh_…`、`gh_…@app`（关联小程序的账号）、以及自定义微信号（如 `nikejdi`）。取自文章详情接口响应的 `$.data.content.user_name`",
+      "descriptionEn": "Official account username. Three forms are supported: `gh_…`, `gh_…@app` (mini-program-linked accounts) and custom WeChat IDs (e.g. `nikejdi`). Taken from `$.data.content.user_name` of the article detail endpoints",
+      "example": "gh_363b924965e9",
+      "in": "body"
+    },
+    {
+      "name": "raw",
+      "type": "boolean",
+      "required": false,
+      "descriptionZh": "True=原始响应；False=精简解析结构",
+      "descriptionEn": "True=raw response; False=simplified parsed structure",
+      "example": "",
+      "in": "body"
+    }
+  ],
+  "requestBodyRequired": true,
+  "requestBodySchema": {
+    "properties": {
+      "username": {
+        "type": "string",
+        "maxLength": 80,
+        "pattern": "^[0-9A-Za-z][-_0-9A-Za-z]{1,63}(@[0-9A-Za-z]{1,16})?$",
+        "title": "Username",
+        "description": "公众号 username。三种形态都支持：`gh_…`、`gh_…@app`（关联小程序的账号）、以及自定义微信号（如 `nikejdi`）。取自文章详情接口响应的 `$.data.content.user_name`/Official account username. Three forms are supported: `gh_…`, `gh_…@app` (mini-program-linked accounts) and custom WeChat IDs (e.g. `nikejdi`). Taken from `$.data.content.user_name` of the article detail endpoints",
+        "example": "gh_363b924965e9"
+      },
+      "raw": {
+        "type": "boolean",
+        "title": "Raw",
+        "description": "True=原始响应；False=精简解析结构/True=raw response; False=simplified parsed structure",
+        "default": true
+      }
+    },
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "title": "FetchAccountRequest"
+  }
+}
